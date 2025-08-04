@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pop-Up Store · Hilando Sueños</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@tailwindcss/forms"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+  <script>
+    function iniciarCuentaRegresiva(idElemento, fechaObjetivo) {
+      const countdownDate = new Date(fechaObjetivo).getTime();
+      const elemento = document.getElementById(idElemento);
+      setInterval(() => {
+        const now = new Date().getTime();
+        const distance = countdownDate - now;
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        elemento.innerHTML = distance > 0
+          ? `${days}d ${hours}h ${minutes}m ${seconds}s`
+          : "¡Ya estamos en la Pop-Up!";
+      }, 1000);
+    }
+
+    window.onload = () => {
+      iniciarCuentaRegresiva("countdown-22", "2025-08-22T00:00:00");
+      iniciarCuentaRegresiva("countdown-29", "2025-08-29T00:00:00");
+    };
+  </script>
+  <style>
+    body { font-family: 'Raleway', sans-serif; }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+    .fade-in { animation: fadeIn 2s ease-in-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-rose-100 via-amber-100 to-white p-6 flex flex-col items-center min-h-screen text-rose-800">
+
+  <!-- Logo -->
+  <div class="mb-6 fade-in">
+    <img src="logo.png" alt="Hilando Sueños Logo" class="w-64 md:w-80 rounded-3xl shadow-xl border border-rose-300" />
+  </div>
+
+  <!-- Título y descripción -->
+  <h1 class="text-5xl md:text-6xl font-bold text-center mb-3 fade-in">¡Pop-Up Store de Hilando Sueños!</h1>
+  <p class="text-lg md:text-xl text-center text-rose-700 max-w-2xl fade-in">
+    Artesanías hechas a mano con yeso, cera, madera... vive una experiencia única y mágica. Entrada gratuita.
+  </p>
+
+  <!-- Cuenta regresiva -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-10 w-full max-w-4xl fade-in">
+    <div class="bg-white/90 rounded-xl shadow-xl p-6 text-center">
+      <h2 class="text-2xl font-semibold mb-2">Cuenta regresiva - 22 de agosto</h2>
+      <p id="countdown-22" class="text-3xl font-bold text-rose-600">Cargando...</p>
+    </div>
+    <div class="bg-white/90 rounded-xl shadow-xl p-6 text-center">
+      <h2 class="text-2xl font-semibold mb-2">Cuenta regresiva - 29 de agosto</h2>
+      <p id="countdown-29" class="text-3xl font-bold text-rose-600">Cargando...</p>
+    </div>
+  </div>
+
+  <!-- Detalles -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl fade-in">
+    <div class="bg-white/80 shadow-lg rounded-xl p-6 text-center">
+      <div class="text-4xl mb-2">🗓️</div>
+      <h3 class="text-xl font-semibold mb-1">Fechas</h3>
+      <p>22 y 29 de agosto 2025</p>
+    </div>
+    <div class="bg-white/80 shadow-lg rounded-xl p-6 text-center">
+      <div class="text-4xl mb-2">📍</div>
+      <h3 class="text-xl font-semibold mb-1">Ubicación</h3>
+      <p>Puerto Marina de las Salinas, San Pedro del Pinatar, Murcia</p>
+    </div>
+    <div class="bg-white/80 shadow-lg rounded-xl p-6 text-center">
+      <div class="text-4xl mb-2">🎁</div>
+      <h3 class="text-xl font-semibold mb-1">Sorpresas</h3>
+      <p>Descuentos, talleres, regalos exclusivos y más</p>
+    </div>
+  </div>
+
+  <!-- Mapa -->
+  <div class="my-10 w-full max-w-4xl fade-in">
+    <h2 class="text-2xl font-semibold text-center mb-4">¿Dónde estamos?</h2>
+    <iframe class="w-full h-80 rounded-xl shadow"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3133.314226137866!2d-0.761474184182104!3d37.83130127975313!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd631c0622cf96ab%3A0x76083b9a5c88e84c!2sPuerto%20Deportivo%20Marina%20de%20las%20Salinas!5e0!3m2!1ses!2ses!4v1691223764231!5m2!1ses!2ses"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+  <!-- CTA y redes -->
+  <div class="text-center fade-in">
+    <a href="#" class="bg-rose-600 hover:bg-rose-700 text-white text-lg px-6 py-3 rounded-full shadow-lg transition transform hover:scale-105 inline-block">
+      Reserva tu entrada gratuita
+    </a>
+    <div class="text-rose-700 mt-4">
+      <p>📱 <a href="https://instagram.com/hilandosuenos.es" target="_blank" class="underline">@hilandosuenos.es</a></p>
+      <p>🌐 <a href="https://www.hilandosuenos.es" target="_blank" class="underline">www.hilandosuenos.es</a></p>
+    </div>
+  </div>
+
+</body>
+</html>
